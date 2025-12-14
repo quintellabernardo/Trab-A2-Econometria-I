@@ -1,0 +1,589 @@
+---
+title: "Riqueza Regional e Desempenho Esportivo"
+subtitle: "Trabalho de Econometria I FGV - EPGE"
+author: 
+ - "Bernardo Quintella"
+ - "Pedro Vieira"
+ - "Rodrigo Kimaid"
+date: "Professor: Valdemar Neto — Monitor: Arthur Machado — EPGE 2025"
+output: pdf_document
+---
+
+# Fazendo uma questão de pesquisa
+A presente pesquisa busca responder à seguinte questão: como a riqueza regional afeta o desempenho esportivo dos clubes de futebol no Brasil? O objetivo é compreender de que forma as desigualdades econômicas entre as regiões do país se refletem na performance dos clubes que disputam o Campeonato Brasileiro, especialmente considerando o domínio histórico das equipes oriundas das regiões Sul e Sudeste. O futebol, além de fenômeno cultural, é também uma atividade econômica expressiva, e seu desempenho competitivo pode revelar aspectos estruturais das disparidades socioeconômicas brasileiras.
+A motivação para este estudo decorre do reconhecimento de que o Brasil é um país marcado por intensas desigualdades regionais, expressas em indicadores de renda, infraestrutura e investimento público. Essas desigualdades tendem a influenciar não apenas o desenvolvimento econômico, mas também a capacidade das regiões de sustentar clubes competitivos. Regiões mais ricas concentram maiores recursos financeiros, infraestrutura esportiva de qualidade, patrocínios, visibilidade midiática e, consequentemente, maior probabilidade de sucesso em competições nacionais. Por outro lado, clubes de regiões menos desenvolvidas enfrentam limitações estruturais que impactam sua formação de elenco, gestão e sustentabilidade financeira. Com isso, o futebol reflete, em escala esportiva, o mesmo padrão de desigualdade observado na economia do país.
+A relevância da pesquisa está em demonstrar como a estrutura econômica regional pode ser determinante para o desempenho esportivo, contribuindo para o debate sobre a influência das condições socioeconômicas no sucesso competitivo. Além disso, o estudo possui importância prática, ao indicar que políticas de incentivo ao esporte e à infraestrutura local podem reduzir disparidades e promover maior equilíbrio entre clubes de diferentes regiões. A análise também dialoga com a literatura sobre economia do esporte e desenvolvimento regional, integrando conceitos de desempenho econômico, capital humano e gestão de recursos intangíveis no contexto futebolístico.
+Para investigar empiricamente essa relação, propõe-se o seguinte modelo econométrico:
+\[
+\text{pontuacao\_acumulada} = \beta_0 + \beta_1 \cdot \text{pib\_municipal} + \beta_2 \cdot \text{anos\_de\_existencia} + \beta_3 \cdot \text{rivais} + \beta_4 \cdot \text{dummies\_regiao} + \epsilon
+\]
+
+Nesse modelo, o desempenho esportivo será medido pela pontuação ou aproveitamento dos clubes na Série A do Campeonato Brasileiro entre os anos de 2003 e 2021. Utilizaremos os PiB's municipais reportados em 2021, anos de existência corresponde há quantos anos cada um dos clubes analisado existem, rivais são estipulados como a quantidade de clubes que subiram para a série A que estão presentes no mesmo município de um determinado clube; há uma exceção para o Santos, o qual foi estipulado como rivais os clubes paulistanos, apesar de não serem da mesma cidade. O termo de erro $\epsilon$ captura fatores não observáveis que afetam o desempenho, como questões táticas, motivacionais ou conjunturais.
+Os dados necessários para estimar o modelo serão coletados em fontes oficiais, como os sites da CBF, Instituto Brasileiro de Geografia e Estatística (IBGE), prefeituras municipais e portais institucionais dos clubes. Essa abordagem permitirá avaliar se o sucesso esportivo é predominantemente resultado das condições econômicas regionais ou se fatores internos de gestão e capital humano também exercem influência significativa.
+
+# Motivação
+A motivação deste estudo está fundamentada na necessidade de compreender como as desigualdades econômicas entre as regiões brasileiras impactam o desempenho esportivo dos clubes de futebol. Com essa temática, enxergamos uma possibilidade de relacionar econometria e futebol, um tema próximo aos participantes do grupo e que faz parte da vida de muitos brasileiros diariamente. Esse esporte é uma manifestação cultural e social de enorme relevância no país, mas também constitui um setor econômico que movimenta grandes volumes de recursos e reflete, em muitos aspectos, a estrutura desigual da economia nacional. Ao observar-se a distribuição histórica dos clubes de maior sucesso no Campeonato Brasileiro, nota-se a predominância de equipes das regiões Sul e Sudeste, o que coincide com as áreas de maior concentração de renda e infraestrutura no país. Em que dos 22 campeonatos brasileiros de pontos corridos finalizados (2003-2024), os 22 clubes pertenciam à região sudeste. E de todas as 69 edições, apenas 3 vezes um clube de fora das regiões Sul e Sudeste sagraram-se campeãs, com o Bahia (1959 e 1988) e o Sport* (1987), que não foi campeão em campo e motiva discussões até os dias atuais.
+Essa realidade suscita uma questão central: até que ponto o desempenho esportivo é consequência direta da riqueza regional e da capacidade econômica das cidades onde os clubes estão sediados? Investimentos em infraestrutura, categorias de base, contratações e gestão profissional dependem fortemente da disponibilidade de recursos financeiros e da estrutura econômica local. Dessa forma, regiões mais ricas tendem a reunir condições mais favoráveis para sustentar clubes competitivos, enquanto regiões menos desenvolvidas enfrentam restrições orçamentárias e institucionais que afetam a performance esportiva.
+A motivação também se apoia no interesse em analisar o futebol como reflexo das desigualdades estruturais brasileiras, mas com uma perspectiva empírica que combina economia regional e econometria aplicada. A pesquisa permite compreender o futebol não apenas como esporte, mas como indicador social e econômico, capaz de revelar padrões de concentração semelhantes aos observados em outros setores. 
+
+# Literatura
+O futebol brasileiro, além de sua dimensão esportiva e cultural, reflete de forma significativa as dinâmicas econômicas e sociais do país. Diversos estudos têm buscado compreender como fatores estruturais e de gestão influenciam o desempenho dos clubes nas competições nacionais. Nesse contexto, os trabalhos de Luiz Ricardo Cavalcante (2023) e de José dos Santos, Matheus Facundo, Carlos Gordiano e Paulo Parente (2022) oferecem perspectivas complementares, uma voltada às desigualdades regionais e outra à eficiência na gestão dos recursos humanos, permitindo uma análise abrangente sobre os determinantes do sucesso esportivo no país.
+O estudo de Luiz Ricardo Cavalcante investiga como as desigualdades regionais brasileiras se refletem no desempenho esportivo, tomando como objeto de estudo a Série A do Campeonato Brasileiro entre 2003 e 2019, desde o início dos pontos corridos. O autor parte da constatação de que o Brasil apresenta disparidades históricas entre suas regiões e busca compreender se tais diferenças também se expressam no futebol, considerado um espaço simbólico e econômico relevante. A análise utiliza indicadores de desempenho por estado e região, cruzando-os com dados de PIB e população, o que permite observar correlações entre poder econômico e sucesso esportivo.
+Os resultados revelam uma forte associação positiva entre riqueza regional e desempenho dos clubes, com clara predominância das regiões Sudeste e Sul nas competições nacionais. Essa concentração de sucesso esportivo reflete o maior desenvolvimento econômico e a infraestrutura esportiva dessas regiões. Cavalcante também identifica exceções, como o caso do Rio de Janeiro e de alguns clubes do Sul, em que são estados que não possuem o maior pib per capita da sua região, sugerindo que fatores culturais e históricos, como tradição, tamanho da torcida e rivalidades locais, também exercem influência relevante. O autor conclui que o futebol brasileiro reproduz, de forma simbólica e empírica, as desigualdades regionais do país, sendo o desempenho esportivo um reflexo direto do poder econômico e das oportunidades disponíveis.
+O outro artigo escolhido analisa o papel do capital humano e dos ativos intangíveis no desempenho esportivo dos clubes que disputaram a Série A entre 2016 e 2020. A partir de um modelo de regressão linear múltipla, os autores buscam entender se o investimento em pessoas e conhecimento pode explicar diferenças de performance entre as equipes. Os resultados indicam que a aplicação eficiente de recursos em formação e qualificação de atletas e técnicos tem efeito positivo e significativo sobre o desempenho esportivo, reforçando a importância do capital humano como fonte de vantagem competitiva.
+Com base na Resource-Based View (RBV), o estudo sustenta que o sucesso dos clubes depende mais da gestão estratégica de seus recursos intangíveis do que do volume absoluto de investimento financeiro. Os autores demonstram que o simples aumento de gastos salariais não garante melhores resultados, sendo a eficiência administrativa um fator decisivo. Clubes menores, quando bem geridos, podem alcançar competitividade mesmo com menor poder econômico. Assim, o artigo enfatiza a relevância da gestão do conhecimento, da qualificação técnica e da valorização dos profissionais como elementos centrais para o desempenho esportivo sustentável.
+Enquanto Cavalcante aborda o futebol sob uma perspectiva macroeconômica e territorial, relacionando desempenho esportivo às desigualdades regionais, os autores do outro artigo analisam a dimensão micro da gestão interna dos clubes e de seus recursos humanos. O primeiro evidencia como fatores estruturais, como PIB e infraestrutura, condicionam o sucesso esportivo regional, ao passo que o segundo destaca o papel das decisões administrativas e da eficiência na aplicação de recursos. Juntos, os estudos revelam que o futebol brasileiro é influenciado tanto por desigualdades econômicas amplas quanto pela capacidade individual de gestão dos clubes, mostrando que o desempenho esportivo resulta da interação entre contexto socioeconômico e competência organizacional.
+
+# Dados
+
+## Limpeza dos Dados
+```{r message=FALSE, warning=FALSE}
+library(dplyr)
+library(stringi)
+library(readr)
+library(stringr)
+library(lubridate)
+library(ggplot2)
+library(psych)
+library(corrplot)
+library(knitr)
+library(kableExtra)
+library(lmtest)
+
+
+
+# paths dos arquivos
+std_path <- getwd()
+pib_path <- paste0(std_path, "/dados/pib_municipal.csv")
+pontos_path <- paste0(std_path, "/dados/campeonato-brasileiro-full.csv")
+fund_path <- paste0(std_path, "/dados/fundacao.csv")  # <-- novo arquivo
+
+ano_atual <- 2021
+
+# ==== LIMPEZA DE DADOS PIB MUNICIPAL ====
+df_pib <- read_csv(
+  file = pib_path,
+  col_types = cols(.default = "c"),
+  locale = locale(encoding = "UTF-8")
+)
+
+df_pib <- df_pib %>%
+  mutate(
+    nome_regiao = nome_regiao %>%
+      stri_trans_general("Latin-ASCII") %>%
+      tolower() %>%
+      gsub(" ", "_", .),
+    nome_uf = nome_uf %>%
+      stri_trans_general("Latin-ASCII") %>%
+      tolower() %>%
+      gsub(" ", "_", .),
+    nome_municipio = nome_municipio %>%
+      stri_trans_general("Latin-ASCII") %>%
+      tolower() %>%
+      gsub(" ", "_", .),
+    pib = as.numeric(gsub(",", ".", pib)),
+    pib_pc = as.numeric(gsub(",", ".", pib_pc))
+  ) %>%
+  distinct(nome_municipio, .keep_all = TRUE) %>%
+  mutate(
+    populacao = round((pib * 1000) / pib_pc)
+  )
+
+write.csv(
+  df_pib,
+  "dados/pib_municipal_tratado.csv",
+  row.names = FALSE,
+  quote = TRUE,
+  fileEncoding = "UTF-8"
+)
+
+# ==== LIMPEZA DE DADOS CAMPEONATO BRASILEIRO ====
+df_pontuacao <- read_csv(
+  file = pontos_path,
+  col_types = cols(.default = "c"),
+  locale = locale(encoding = "UTF-8")
+)
+
+df_pontuacao <- df_pontuacao %>%
+  mutate(
+    across(
+      c(mandante, visitante, formacao_mandante, formacao_visitante,
+        tecnico_mandante, tecnico_visitante, vencedor, arena),
+      ~ .x %>%
+        stri_trans_general("Latin-ASCII") %>%
+        tolower() %>%
+        stringr::str_replace_all("[[:space:]]+", "_") %>%
+        trimws()
+    ),
+    data = as.Date(data, format = "%Y-%m-%d"),
+    hora = gsub("\\s", "", hora)
+  )
+
+write.csv(
+  df_pontuacao,
+  "dados/campeonato-brasileiro-full_tratado.csv",
+  row.names = FALSE,
+  quote = TRUE,
+  fileEncoding = "UTF-8"
+)
+
+# ==== CÁLCULO DA PONTUAÇÃO ACUMULADA ====
+df_com_ano <- df_pontuacao %>%
+  mutate(ano = year(data)) %>%
+  filter(ano >= 2003 & ano <= 2021)
+
+df_com_pontos <- df_com_ano %>%
+  mutate(
+    pontos_mandante = case_when(
+      vencedor == mandante ~ 3,
+      vencedor == visitante ~ 0,
+      vencedor == "-" ~ 1
+    ),
+    pontos_visitante = case_when(
+      vencedor == visitante ~ 3,
+      vencedor == mandante ~ 0,
+      vencedor == "-" ~ 1
+    )
+  )
+
+df_pontos_mandante <- df_com_pontos %>%
+  select(time = mandante, pontos = pontos_mandante)
+
+df_pontos_visitante <- df_com_pontos %>%
+  select(time = visitante, pontos = pontos_visitante)
+
+df_pontos_geral <- bind_rows(df_pontos_mandante, df_pontos_visitante)
+
+df_pontos_acumulado <- df_pontos_geral %>%
+  group_by(time) %>%
+  summarise(pontuacao_total = sum(pontos, na.rm = TRUE)) %>%
+  arrange(desc(pontuacao_total))
+
+# === ESTATÍSTICAS DESCRITIVAS ===
+df_pontos <- df_pontos_acumulado
+df_pib <- read_csv(paste0(std_path, "/dados/pib_municipal_tratado.csv"))
+df_rivais <- read_csv(paste0(std_path, "/dados/rivais.csv"))
+df_times_mun <- read_csv(paste0(std_path, "/dados/times_municipios.csv"))
+df_fundacao <- read_csv(fund_path) %>%
+  mutate(
+    time = tolower(time),
+    anos_existencia = ano_atual - ano_fundacao
+  )
+
+# unindo pontuação acumulada, participações, rivais, PIB e anos de fundação
+base <- df_pontos %>%
+  left_join(df_rivais, by = c("time" = "time")) %>%
+  left_join(df_times_mun, by = c("time" = "times")) %>%
+  left_join(df_pib, by = c("municipios" = "nome_municipio")) %>%
+  left_join(df_fundacao %>% select(time, anos_existencia), by = "time")  
+
+# transformando variáveis — sem log
+base <- base %>%
+  mutate(
+    Y_pontuacao_acumulada = pontuacao_total,
+    log_pib = log(pib),
+    rivais = times_mesma_cidade
+  ) %>%
+  select(time, Y_pontuacao_acumulada, log_pib, rivais, anos_existencia)
+```
+
+## Estatísticas Descritivas
+
+```{r, message=FALSE, warning=FALSE}
+# cria a tabela descritiva corretamente
+desc <- base %>%
+  select(-time) %>%
+  psych::describe() %>%
+  as.data.frame()
+
+# adiciona o nome das variáveis como coluna
+desc <- desc %>%
+  mutate(Variavel = rownames(desc)) %>%
+  select(
+    Variavel,
+    Media = mean,
+    Mediana = median,
+    Desvio_Padrao = sd,
+    Minimo = min,
+    Maximo = max,
+    N = n
+  ) %>%
+  mutate(across(where(is.numeric), ~round(., 2)))
+
+# exibe uma tabela bem formatada
+kable(desc, align = "c", caption = "Estatisticas Descritivas das Variaveis") %>%
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width = FALSE,
+    position = "center"
+  )
+
+```
+Primeiramente, a análise descritiva da pontuação acumulada mostra grande variação entre os clubes ao longo do período estudado. O valor mínimo observado é de 17 pontos, enquanto o máximo chega a 1217 pontos, evidenciando uma diferença significativa no desempenho histórico das equipes. Além disso, a mediana de 279 aponta que metade dos clubes apresenta pontuações relativamente baixas, ao passo que o desvio-padrão de 405,19 confirma elevada dispersão dos dados e grande heterogeneidade entre os desempenhos esportivos no Campeonato Brasileiro.
+
+## Histograma da variável dependente
+```{r, message=FALSE, warning=FALSE}
+# distribuicao das pontuacoes acumuladas
+ggplot(base, aes(x = Y_pontuacao_acumulada)) +
+         geom_histogram(binwidth = 50, fill = "blue", color = "white") +
+         labs(
+           title = "Distribuição da Pontuação Acumulada (2003-2021)",
+           x = "Pontuação acumulada (Y)",
+           y = "Frequência"
+      ) 
+      
+```
+Adicionalmente, o histograma da pontuação acumulada apresenta forte assimetria à direita, com maior concentração de clubes nos níveis mais baixos de pontuação e poucos casos de desempenho extremamente elevado. Essa distribuição não normal e marcada pela presença de outliers indica que o sucesso de poucos clubes destoa amplamente do restante, o que pode impactar estimativas econométricas.
+
+## Matriz de correlação
+```{r, message=FALSE, warning=FALSE}
+
+# matriz de correlação
+vars_corr <- base %>% select(Y_pontuacao_acumulada, log_pib, rivais, anos_existencia)
+corr_mat <- cor(vars_corr, use = "pairwise.complete.obs")
+print(round(corr_mat, 3))
+
+corrplot(
+  corr_mat, 
+  method = "color", 
+  addCoef.col = "black", 
+  tl.col = "black",
+  tl.srt = 45,  
+  title = "Matriz de Correlacao entre as variaveis"
+)
+```
+A matriz de correlação evidencia que o desempenho acumulado dos clubes brasileiros está fortemente relacionado a fatores estruturais que refletem tradição e permanência no cenário esportivo nacional. Adicionalmente, a presença de múltiplos clubes na mesma cidade também mostram correlações positivas relevantes com o sucesso esportivo, indicando que centros urbanos maiores tendem a oferecer maior base de torcedores, infraestrutura e competitividade local.
+Por outro lado, nota-se que o PIB municipal apresenta correlação alta, municípios com um PIB (absoluto) maior tendem a ter times com melhor desempenho. A relação existe e é considerável, mas não é tão forte quanto a variável "rivais", o que pode mostrar que características internas do clube podem impactar mais do que o PIB municipal.
+
+## Gráficos de dispersão
+```{r, message=FALSE, warning=FALSE}
+
+# gráficos de dispersão
+explicativas <- c("log_pib", "rivais", "anos_existencia")
+for (var in explicativas) {
+  p <- ggplot(base, aes_string(x = var, y = "Y_pontuacao_acumulada")) +
+    geom_point(color = "blue", alpha = 0.8, size = 3) +
+    labs(
+      title = paste("Relacao entre Pontuacao Acumulada e", var),
+      x = var,
+      y = "Pontuacao acumulada (Y)"
+    ) +
+    theme_minimal()
+  print(p)
+}
+```
+
+# Estratégia Empírica
+
+## Criação de Dummies
+
+```{r, message=FALSE, warning=FALSE}
+
+# === CRIAÇÃO DAS DUMMIES DE REGIÃO ===
+times_regioes <- df_times_mun %>%
+  left_join(df_pib %>% select(nome_municipio, nome_regiao),
+            by = c("municipios" = "nome_municipio")) %>%
+  select(times, nome_regiao)
+
+base <- base %>%
+  left_join(times_regioes, by = c("time" = "times"))
+
+base <- base %>%
+  mutate(
+    nome_regiao = factor(nome_regiao)
+  )
+
+# cria automaticamente dummies (0/1), exceto a referência
+dummies_regiao <- model.matrix(~ nome_regiao, data = base) %>%
+  as.data.frame() %>%
+  select(-`(Intercept)`)
+
+# adiciona as dummies à base
+base <- bind_cols(base, dummies_regiao)
+
+```
+
+## Estratégia e Modelo Econométrico
+Para investigar os determinantes do sucesso de longo prazo dos clubes de futebol no Brasil, estimamos um modelo de regressão linear múltipla usando Mínimos Quadrados Ordinários (MQO). A unidade de observação é o time (i), e os dados são de corte transversal (cross-section), agregando o desempenho no período 2003-2021.
+O modelo econométrico principal a ser estimado é:
+
+$PontuacaoAcumulada_i=\beta0+\beta1 log(PIB)_i+\beta2 Rivais_i +\beta3 AnosExistencia_i +\delta DRegiao_i+\epsilon_i$
+
+Onde:
+Variável Dependente ($Yi$):
+$PontuacaoAcumulada_i$: Refere-se à pontuação total acumulada pelo time $i$ na Série A do Campeonato Brasileiro entre 2003 e 2021. Esta é uma medida de sucesso e consistência de longo prazo.
+Variável Explicativa Principal ($X1_i$):
+$log(PIB)_i$: O logaritmo natural do PIB absoluto do município onde o time i está sediado. Esta é a nossa proxy para a capacidade econômica e o tamanho do mercado local do time. Espera-se que $\beta1>0$, indicando que times em cidades economicamente maiores têm melhor desempenho.
+Variáveis de Controle ($X_{k_i}$):
+$Rivais$: O número de times rivais (outros times que participaram da Série A) no mesmo município. Controla pelo efeito de "centro de futebol" ou aglomeração, que pode implicar em maior competição por recursos, mas também um mercado mais vibrante.
+$AnosExistencia_i$: A idade do clube em anos (calculada até 2021). Serve como uma proxy para a "tradição", o tamanho da torcida estabelecida e a resiliência institucional do clube.
+$DRegiao_i$: Um vetor de variáveis dummy (binárias) para as macrorregiões do Brasil (ex: Nordeste, Sul, Sudeste, Centro-Oeste). Este vetor controla por fatores regionais fixos, como diferenças culturais, políticas de desenvolvimento do esporte ou disparidades econômicas estruturais que não são capturadas apenas pelo PIB municipal. (Nota: uma região deve ser omitida para servir como categoria de referência, evitando a "armadilha da variável dummy").
+Termo de Erro ($\epsilon_i$):
+Captura todos os outros fatores não observados que afetam a pontuação acumulada do time $i$, como a sorte, a qualidade específica da gestão de um clube, o carisma de jogadores históricos, etc.
+Hipóteses para OLS. Para que os estimadores OLS sejam não viesados e consistentes, assumimos: $(i)$ linearidade nos parâmetros; $(ii)$ amostra representativa/independência das observações; $(iii)$ exogeneidade estrita $E[\epsilon_i|Xi]=0E[\varepsilon_i | X_i]=0E[\epsilon_i |Xi]=0$ (nenhuma correlação entre termos não observados e as regressoras);$ (iv$) ausência de multicolinearidade perfeita; e $(v)$ homoscedasticidade dos erros para inferência clássica.
+
+## Validade das hipóteses e mitigação. 
+A hipótese mais frágil é a exogeneidade: fatores omitidos (gestão, receitas do clube, histórico) podem estar correlacionados com o PIB municipal, produzindo viés de omissão e possivelmente simultaneidade (clubes bem-sucedidos afetando a economia local)
+Outro problema pode ser a heteroscedicidade, clubes com maior PIB Municipal parecem apresentar maior variância na pontuação.
+
+# Estimação e Resultados
+
+## Regressão Simples
+```{r, message=FALSE, warning=FALSE}
+library(sandwich)
+library(stargazer)
+
+# (a) Regressão simples: Y ~ X1 (onde X1 = log_pib)
+m_simple <- lm(Y_pontuacao_acumulada ~ log_pib, data = base)
+summary(m_simple)
+
+# SE robustos (HC1)
+coeftest(m_simple, vcov = vcovHC(m_simple, type = "HC1"))
+
+# Imprima tabela 
+stargazer(m_simple, type="text", se = list(sqrt(diag(vcovHC(m_simple, "HC1")))),
+          title="Regressao simples: Y ~ log_pib")
+```
+
+Na regressão simples, a variável \textit{log\_pib} apresenta coeficiente positivo e estatisticamente significativo ($\hat{\beta} = 123.38$, $p < 0{,}01$). Esta especificação indica uma associação substancial entre riqueza municipal e desempenho acumulado dos clubes; contudo, como discutido adiante, essa estimativa capta efeitos brutos e pode estar sujeita a vieses de variável omitida.
+
+## Regressão Múltipla
+```{r, message=FALSE, warning=FALSE}
+
+# (b) Regressão múltipla (adiciona controles)
+m_multi <- lm(Y_pontuacao_acumulada ~ log_pib + rivais + anos_existencia + nome_regiao 
+              , data = base)
+summary(m_multi)
+coeftest(m_multi, vcov = vcovHC(m_multi, "HC1"))
+
+# VIF para multicolinearidade
+car::vif(m_multi)
+
+stargazer(m_simple, m_multi, type="text",
+          se = list(sqrt(diag(vcovHC(m_simple,"HC1"))), sqrt(diag(vcovHC(m_multi,"HC1")))),
+          title="Comparacao: simples vs multipla")
+
+```
+
+Ao incluir controles, o coeficiente de \textit{log\_pib} se torna estatisticamente insignificante ($\hat{\beta} \approx -3{,}80$, $p \approx 0{,}87$), enquanto \textit{rivais} apresenta efeito positivo e robusto ($\hat{\beta} \approx 228{,}25$, $p < 0{,}001$). Isso sugere que a associação inicial entre PIB e pontuação é em parte explicada por fatores estruturais correlacionados (como a concentração de clubes na mesma cidade), e que a presença de rivais na mesma cidade é um melhor preditor do desempenho acumulado no nosso modelo.
+
+O ajuste do modelo melhora substancialmente: o $R^2$ passa de 0,26 para 0,686 ao incluir controles e dummies de região. Isso indica que as variáveis de controle explicam boa parte da variabilidade da pontuação acumulada.
+
+### Regressão com logaritmo
+```{r, message=FALSE, warning=FALSE}
+
+# (b.2) Modelo para representar elasticidades (log-log)
+# opção 1: log Y sobre log X (se Y>0 para todos)
+base <- base %>% mutate(log_Y = log(Y_pontuacao_acumulada))
+
+m_loglog <- lm(log_Y ~ log_pib + log(anos_existencia) + rivais, data = base)
+coeftest(m_loglog, vcov = vcovHC(m_loglog, "HC1"))
+summary(m_loglog)
+```
+
+No modelo em termos logarítmicos, \textit{log\_pib} não é estatisticamente significativo, \textit{log(anos\_existencia)} é significativo ($\hat{\beta} \approx 0{,}615$, $p < 0{,}05$), e \textit{rivais} apresenta coeficiente de $0{,}577$ ($p < 0{,}001$). A interpretação é que um rival adicional está associado a uma multiplicação média da pontuação por $\exp(0{,}577) \approx 1{,}78$, isto é, aproximadamente 78\% a mais na pontuação acumulada.
+
+### Regressão com variáveis normalizadas
+```{r, message=FALSE, warning=FALSE}
+# (b.3) Modelo para comparar relevância: normalizar variáveis (z-scores)
+base_std <- base %>%
+  mutate(
+    Y_z = scale(Y_pontuacao_acumulada)[,1],
+    log_pib_z = scale(log_pib)[,1],
+    rivais_z = scale(rivais)[,1],
+    anos_existencia_z = scale(anos_existencia)[,1]
+  )
+
+m_std <- lm(Y_z ~ log_pib_z + rivais_z + anos_existencia_z, data = base_std)
+summary(m_std)
+coeftest(m_std, vcov = vcovHC(m_std, "HC1"))
+```
+Note que através dessa normalização conseguimos interpretar qual variável explicativa melhor explica nossa variável dependente, observe que é a variável $rivais_z$, como já haviámos notado anteriormente.
+
+## Análise de interação entre variáveis explicativas
+Queremos analisar se a variável $rivais$ explica de alguma maneira o quanto $log(PIB)$ afeta a pontuação acumulada dos clubes. Para isso, introduzimos uma variável de interação $log_pib:rivais$.
+
+```{r, message=FALSE, warning=FALSE}
+
+# (c) Interação: pode o efeito do PIB depender do número de rivais?
+m_inter <- lm(Y_pontuacao_acumulada ~ log_pib * rivais + anos_existencia, data = base)
+summary(m_inter)
+coeftest(m_inter, vcov = vcovHC(m_inter, "HC1"))
+# 1. Centralizar as variáveis
+base$log_pib_c <- base$log_pib - mean(base$log_pib)
+base$rivais_c <- base$rivais - mean(base$rivais)
+
+# 2. Rodar o modelo com as variáveis centralizadas
+modelo_corrigido <- lm(Y_pontuacao_acumulada ~ log_pib_c * rivais_c + anos_existencia, data = base)
+summary(modelo_corrigido)
+```
+
+Para testar essa hipótese, foi executada uma regressão múltipla incluindo um termo de interação entre $log_pib$ e $rivais$. As variáveis foram centralizadas na média $(_c)$ para corrigir uma possível multicolinearidade, que foi identificada no modelo anterior e impedia uma interpretação correta dos coeficientes, haja visto os erros padrões $(se)$ das variáveis com números altíssimos.
+
+O resultado da regressão não evidencia que existe uma interação entre o PIB e a quantidade de rivais na prática. O p-valor para o termo de interação $(log_pib_c:rivais_c)$ foi de $0.275$, o que não é estatisticamente significativo.
+
+## Teste de Heterocedasticidade
+```{r, message=FALSE, warning=FALSE}
+
+# (d) Teste de homoscedasticidade: Teste de White
+# H0 = homoscedasticidade. p<0.05 => rejeita H0 (heterocedasticidade)
+white_test1 <- bptest(m_multi, ~ fitted(m_multi) + I(fitted(m_multi)^2))
+print(white_test1)
+```
+
+Aplicou-se o teste de White ao modelo de regressão múltipla, considerando termos quadráticos e não lineares das variáveis explicativas. O teste rejeita a hipótese nula de homoscedasticidade (BP = 12,385; p-valor = 0,002), indicando a presença de heteroscedasticidade nos resíduos.
+Para corrigir esse problema e garantir inferências válidas, todas as estimações utilizam erros-padrão robustos de White (HC1), que produzem estimativas consistentes mesmo sob heteroscedasticidade.
+
+### Mais testes de robustez...
+```{r, message=FALSE, warning=FALSE}
+
+# 1. hat values, Cook's distance, DFBETAs
+h <- hatvalues(m_multi)
+cook <- cooks.distance(m_multi)
+dfb <- dfbetas(m_multi)
+
+# identificar observações de alta influência
+which(h > 2*mean(h))      # pontos de alto leverage
+which(cook > 4/length(h)) # regra prática para Cook's distance
+
+# sumarize
+data.frame(time = base$time, hat = round(h,3), cook = round(cook,3)) %>%
+  arrange(desc(hat)) %>% head(10)
+```
+
+Leverage (Alavancagem - hat): Mede o quão "extremo" é um ponto em relação aos seus preditores (X). Um ponto com alta alavancagem tem o potencial de influenciar fortemente o modelo; pontos com alta alavancagem são: 32 (paysandu) e 40 (santo_andre).
+Cook's Distance (Distância de Cook - cook): Mede a influência real de um ponto. Ele calcula o quanto os coeficientes do modelo mudam se aquele ponto for removido; pontos com alta influência são: 22 (parana) e 40 (santo_andre).
+
+## Possíveis problemas no modelo
+
+### Informações faltantes / viés de seleção
+
+Possibilidade: Certo viés de seleção devido a estarmos considerando apenas clubes que subiram pra serie A em algum momento
+
+### Erro de medida
+
+Possibilidade: pib ou municipio mapeados incorretamente; rivais com arbitrariedade como Santos colocado como rival dos times da capital de São Paulo.
+
+Mitigação: revisar mapeamento, comparar com fontes IBGE; sensibilidade (excluir observações com dados incertos); usar medidas médias/robustas.
+
+### Variáveis omitidas
+
+Possibilidade alta: orçamento do clube, folha salarial, patrocínios não observados correlacionados com PIB e Y → viés de omissão.
+
+Mitigação: incluir proxies (capacidade do estádio, número de títulos, sócios), fixed effects se painel disponível, Variaveis Instrumentais se possível.
+
+### Dupla causalidade (simultaneidade)
+
+Possibilidade: clubes bem sucedidos podem afetar economia local → reverse causality.
+
+Mitigação: usar lag de X (PIB de t-1) se plausível; IV; evitar interpretações causais sem desenho exógeno.
+
+## Uso de variáveis instrumentais
+% Instrumento Z: validade e sugestão
+\section*{Validade de um instrumento \(Z\)}
+
+\begin{itemize}
+  \item \textbf{Relevância do instrumento:} \(Z\) deve ser um preditor forte da variável endógena \(X_1\) (aqui: \(\log(\text{pib})\)).\\
+    \textit{Técnico:} \(\operatorname{Cov}(Z,X_1)\neq 0.\)\\
+    \textit{Teste:} verificar a estatística \(F\) do(s) instrumento(s) no primeiro estágio -- deve ser elevada (regra prática: \(F>10\)).
+  \item \textbf{Restrição de exclusão (exogeneidade):} \(Z\) só pode afetar a variável dependente \(Y\) por meio de \(X_1\); não pode ter efeito direto sobre \(Y\) nem estar correlacionado com o termo de erro \(\varepsilon\).\\
+    \textit{Técnico:} \(\operatorname{Cov}(Z,\varepsilon)=0.\)\\
+    \textit{Observação:} esta condição não é testável puramente pelos dados e deve ser defendida teoricamente/contextualmente.
+\end{itemize}
+
+\subsection*{Sugestão de instrumento para \(\log(\text{pib})\)}
+
+\textbf{Instrumento proposto:} ``População da cidade-sede em 1950'' (ou outro ano histórico antigo).
+
+\begin{itemize}
+  \item \textbf{Argumento de relevância:} cidades maiores em 1950 tendem a ter desenvolvido infraestrutura e mercados que, ao longo do tempo, se traduzem em maior PIB atual; logo, \(Z\) deve prever \(\log(\text{pib})\).
+  \item \textbf{Argumento de exogeneidade:} a população de 1950 não possui um efeito direto plausível sobre o desempenho esportivo atual, exceto via desenvolvimento econômico/estrutural que afeta o PIB do município.
+\end{itemize}
+
+\subsection*{Procedimento (dois estágios) --- Estimação IV}
+
+\begin{enumerate}
+  \item \textbf{Primeiro estágio:} regredir a variável endógena em \(Z\) e nas demais variáveis exógenas (controles):
+  \[
+    \log(\text{pib}) = \pi_0 + \pi_1 Z + \pi_2 W + u,
+  \]
+  onde \(W\) representa o conjunto de controles exógenos.
+  \item \textbf{Segundo estágio:} regredir \(Y\) nos valores preditos \(\widehat{\log(\text{pib})}\) obtidos no primeiro estágio e nas demais variáveis exógenas:
+  \[
+    Y = \beta_0 + \beta_1 \widehat{\log(\text{pib})} + \beta_2 W + \varepsilon.
+  \]
+  \item \textbf{Verificações:}
+  \begin{itemize}
+    \item Checar \(F\)-statística do primeiro estágio para garantir força do instrumento.
+    \item Discutir e justificar teoricamente a restrição de exclusão; quando houver mais de um instrumento válido, conduzir testes de sobreidentificação (por exemplo, teste de Sargan/Hansen) para avaliar consistência.
+  \end{itemize}
+\end{enumerate}
+
+## Sugestão de modelo em painel
+Com painel clube-ano \(Y_{i,t}\) e \(PIB_{c(i),t}\), use o modelo:
+
+\[
+Y_{i,t} = \alpha_i + \delta_t + \beta\,PIB_{c(i),t-1} \;+\; \gamma' X_{i,t} \;+\; u_{i,t},
+\]
+
+onde:
+\[
+\alpha_i \text{ = efeito fixo do clube (captura heterogeneidade permanente: tradição, estádio)}, 
+\]
+\[
+\delta_t \text{ = efeito fixo de ano (choques nacionais)}.
+\]
+
+\noindent
+\textbf{Estimadores:}
+\begin{itemize}
+\item Efeitos fixos (within estimator).
+\item Se \(Y\) for dinâmico, usar Arellano–Bond (GMM) para tratar o regressor defasado.
+\item Erros-padrão agrupados (\textit{cluster}) por clube ou município.
+\end{itemize}
+
+\noindent
+\textbf{Vantagem:} elimina variáveis omitidas constantes no tempo e melhora a identificação causal explorando variação temporal.
+
+## Sugestão de modelo de resposta binária
+Se a variável dependente deixa de ser \(Y_{\text{pontuacao\_acumulada}}\) e passa a ser
+\[
+Y^{*} = 
+\begin{cases}
+1 & \text{se } \text{pontuação} > 1000,\\
+0 & \text{caso contrário},
+\end{cases}
+\]
+o uso de MQO não é apropriado.
+
+\noindent
+\textbf{Como estimar?} Utiliza-se um \textbf{Modelo de Resposta Binária}, como \textit{Logit} ou \textit{Probit}.
+
+\[
+P(Y^{*}=1 \mid X) = F(X\beta),
+\]
+onde \(F(\cdot)\) é a função logística (Logit) ou a função de distribuição normal acumulada (Probit).
+
+\noindent
+\textbf{Interpretação dos coeficientes:}
+\begin{itemize}
+\item Os coeficientes \(\beta\) não têm interpretação direta como em MQO.
+\item Um \(\beta > 0\) indica que um aumento em \(X\) aumenta a probabilidade de \(Y^{*}=1\), mas não especifica o tamanho do efeito.
+\end{itemize}
+
+\noindent
+\textbf{Interpretação correta: Efeitos Marginais}
+\begin{itemize}
+\item Calcula-se o efeito marginal: a mudança na probabilidade \(P(Y^{*}=1)\) associada a uma variação de uma unidade em \(X\).
+\item Exemplo interpretativo: \\
+``Um aumento de uma unidade em \(\log(\text{pib})\) aumenta a probabilidade de um time ter pontuação acima do limite em 0.05 (5 pontos percentuais).’’
+\end{itemize}
+
+# Sobre efeitos causais
+\section*{Efeito causal do PIB municipal sobre desempenho esportivo — avaliação}
+
+Entre as especificações estimadas, a regressão por MQO que controla por \textit{rivais}, \textit{anos de existência} e dummies de região é a nossa especificação preferida para inferência condicional. Nessa especificação, o coeficiente de \(\log(\text{PIB municipal})\) é estatisticamente indistinguível de zero \((\hat{\beta} \approx -3{,}8,\; p \approx 0{,}87)\), enquanto a presença de \textit{rivais} no mesmo município apresenta efeito grande e robusto. Assim, ao controlar características estruturais observáveis, não encontramos evidência de um efeito direto e consistente do PIB municipal sobre a pontuação acumulada.
+
+Contudo, essa estimativa não garante causalidade. Persistem ameaças de endogeneidade, como simultaneidade e variáveis omitidas. Para sustentar uma interpretação causal, seria necessário: (i) um instrumento plausivelmente exógeno para o PIB municipal, ou (ii) explorar um modelo em painel com efeitos fixos, capaz de eliminar heterogeneidade não observada a nível de clube.
+
+Dessa forma, concluímos que não há evidência robusta de um efeito direto do PIB municipal sobre o desempenho esportivo acumulado, ao passo que fatores de aglomeração local (como o número de rivais) e características institucionais (como tradição do clube) parecem desempenhar papel relativamente mais relevante.
